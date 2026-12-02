@@ -8,7 +8,9 @@ on:
       - 'Richmond-Rivera.html'
       - 'Richmond-Rivera.css'
       - 'Richmond-Rivera.js'
-      - 'Richmond-Rivera.json'
+
+permissions:
+  contents: write
 
 jobs:
   deploy:
@@ -17,6 +19,25 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install parser dependencies
+        run: pip install beautifulsoup4 lxml
+
+      - name: Regenerate Richmond-Rivera.json from the HTML
+        run: python3 scripts/generate_resume_json.py Richmond-Rivera.html Richmond-Rivera.json
+
+      - name: Commit regenerated JSON back to the repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add Richmond-Rivera.json
+          git diff --quiet --cached || git commit -m "Auto-update Richmond-Rivera.json from HTML [skip ci]"
+          git push
 
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v4
@@ -31,6 +52,7 @@ jobs:
           aws s3 cp Richmond-Rivera.css s3://${{ secrets.S3_BUCKET_NAME }}/Richmond-Rivera.css
           aws s3 cp Richmond-Rivera.js s3://${{ secrets.S3_BUCKET_NAME }}/Richmond-Rivera.js
           aws s3 cp Richmond-Rivera.json s3://${{ secrets.S3_BUCKET_NAME }}/Richmond-Rivera.json
+
       - name: Invalidate CloudFront cache
         run: |
           aws cloudfront create-invalidation \
