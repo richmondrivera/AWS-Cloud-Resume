@@ -4,7 +4,7 @@
     "label": "Cloud DevOps Engineer",
     "email": "work@richmondrivera.com",
     "status": "Open to Cloud and DevOps roles",
-    "summary": "I keep enterprise production systems healthy as an Application Support Engineer, and I'm taking that experience into cloud infrastructure and AI. 3+ years in supporting Production Applications that taught me where operations break. Now I fix those bottlenecks at the root with automation, observability and infrastructure as code, and I try every idea in my homelab first.",
+    "summary": "I keep enterprise production systems healthy as an Application Support Engineer, and I'm taking that experience into cloud infrastructure and AI. 3+ years of supporting production applications taught me where operations break. Now I fix those bottlenecks at the root with automation, observability and infrastructure as code, and I try every idea in my homelab first.",
     "profiles": [
       {
         "network": "LinkedIn",
@@ -48,11 +48,11 @@
           "task": "Google Cloud project on the free trial"
         },
         {
-          "state": "running",
+          "state": "done",
           "task": "Chatbot prototype with Gemini on Vertex AI"
         },
         {
-          "state": "pending",
+          "state": "running",
           "task": "Budget alerts and cost guardrails"
         },
         {
@@ -65,10 +65,10 @@
         "Vertex AI",
         "Gemini"
       ],
-      "repository": "https://github.com/richmondrivera"
+      "repository": "https://github.com/richmondrivera/GCP-Personal-Chatbot"
     },
     {
-      "name": "Homelab Automation",
+      "name": "Homelab Monitoring Automation",
       "description": "A Linux homelab where I automate the operations work I used to do by hand.",
       "milestones": [
         {
@@ -76,15 +76,15 @@
           "task": "Linux servers set up and hardened"
         },
         {
-          "state": "running",
+          "state": "done",
           "task": "Provisioning with Ansible playbooks"
         },
         {
-          "state": "pending",
+          "state": "done",
           "task": "Metrics and alerts with Prometheus and Grafana"
         },
         {
-          "state": "pending",
+          "state": "running",
           "task": "Kubernetes cluster for container workloads"
         }
       ],
@@ -95,7 +95,7 @@
         "Prometheus",
         "Grafana"
       ],
-      "repository": "https://github.com/richmondrivera"
+      "repository": "https://github.com/richmondrivera/homelab-monitoring-automation"
     }
   ],
   "experience": [
@@ -134,7 +134,7 @@
       "startDate": "2023-10",
       "endDate": "2026-04",
       "highlights": [
-        "Provide L1 and L2 Production Support, leveraging technologies such as Azure Data Factory, CA Workload Automation (Autosys), Dynatrace, Feedhub, Jenkins, Linux/Unix server, Microsoft Azure, OpenShift, PegaSystems, Splunk, JBoss, and WebLogic. Manage updates, renewals, and expirations of certificates.",
+        "Provided L1 and L2 production support, leveraging technologies such as Azure Data Factory, CA Workload Automation (Autosys), Dynatrace, Feedhub, Jenkins, Linux/Unix server, Microsoft Azure, OpenShift, PegaSystems, Splunk, JBoss, and WebLogic. Managed updates, renewals, and expirations of certificates.",
         "Handled incident and problem management: root cause analysis, recovery, notifications, and daily incident review and reporting.",
         "Ran change management end to end: change records, exemption approvals, and representing changes to the Change Advisory Board (CAB) and Technical Advisory Board (TAB).",
         "Established disaster recovery procedures that helped sustain 99.9% uptime.",
@@ -282,9 +282,9 @@
       "Service Request Management"
     ],
     "Infrastructure as code": [
-      "Terraform",
+      "Ansible",
       "CloudFormation",
-      "Ansible"
+      "Terraform"
     ],
     "CI/CD": [
       "GitHub Actions",
